@@ -1,4 +1,5 @@
 import { getAuthHeader } from './auth'
+import { apiUrl } from './api'
 
 export type SaveResultPayload = {
   toolType: string
@@ -13,7 +14,7 @@ export async function saveResult(payload: SaveResultPayload) {
     ...getAuthHeader()
   }
 
-  const res = await fetch('/api/SavedResults', {
+  const res = await fetch(apiUrl('/api/SavedResults'), {
     method: 'POST',
     headers,
     body: JSON.stringify(payload)
@@ -32,7 +33,7 @@ export async function getSavedResults() {
     ...getAuthHeader()
   }
 
-  const res = await fetch('/api/SavedResults', {
+  const res = await fetch(apiUrl('/api/SavedResults'), {
     method: 'GET',
     headers
   })
@@ -57,7 +58,7 @@ export async function deleteSavedResult(id: number) {
     ...getAuthHeader()
   }
 
-  const res = await fetch(`/api/SavedResults/${id}`, {
+  const res = await fetch(apiUrl(`/api/SavedResults/${id}`), {
     method: 'DELETE',
     headers
   })

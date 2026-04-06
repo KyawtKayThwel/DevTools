@@ -1,4 +1,5 @@
 import { reactive } from 'vue'
+import { apiUrl } from './api'
 
 type AuthUser = {
   id: number
@@ -46,7 +47,7 @@ export function getAuthHeader(): Record<string, string> {
 }
 
 export async function register(username: string, password: string) {
-  const res = await fetch('/api/Auth/register', {
+  const res = await fetch(apiUrl('/api/Auth/register'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, password })
@@ -62,7 +63,7 @@ export async function register(username: string, password: string) {
 }
 
 export async function login(username: string, password: string) {
-  const res = await fetch('/api/Auth/login', {
+  const res = await fetch(apiUrl('/api/Auth/login'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, password })
@@ -80,7 +81,7 @@ export async function login(username: string, password: string) {
 export async function logout() {
   try {
     if (authState.token) {
-      await fetch('/api/Auth/logout', {
+      await fetch(apiUrl('/api/Auth/logout'), {
         method: 'POST',
         headers: {
           ...getAuthHeader()
