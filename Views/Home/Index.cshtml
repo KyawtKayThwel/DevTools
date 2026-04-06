@@ -1,0 +1,214 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mb-5">
+    <div class="hero-section">
+        <div class="hero-icon mb-4">
+            <span class="vite-icon">
+                <svg viewBox="0 0 261 232" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#41D1FF" d="M180.82 180.517c5.717 9.608 15.385 16.447 27.175 17.099 2.367.132 4.746.132 7.132-.026 11.155-.723 20.882-5.478 27.949-14.504 7.39-9.448 10.716-21.986 9.518-34.814-1.461-15.575-9.137-29.196-21.662-39.178-12.525-9.983-28.533-14.608-44.722-12.835-15.385 1.683-28.725 8.628-38.853 20.165-9.146 10.45-14.395 24.03-14.717 38.457-.046 2.044-.046 4.088 0 6.132.322 14.427 5.57 27.898 14.717 38.348 10.129 11.537 23.468 18.482 38.853 20.165 1.132.122 2.282.19 3.441.218z"/>
+                    <path fill="#BD34FE" d="M130.463 188.068c-14.065.868-26.432-2.117-35.747-8.665-9.315-6.548-15.43-16.09-17.49-27.266-2.59-14.027-.108-27.99 6.955-40.398 7.063-12.408 17.854-21.777 30.972-26.814 13.118-5.037 27.631-5.447 40.979-1.131 12.012 3.882 21.829 11.506 28.37 21.458 6.54 9.951 9.933 22.337 9.595 35.095-.046 1.74-.164 3.48-.375 5.208-1.878 15.464-8.522 29.297-19.013 39.653-9.818 9.708-22.006 15.93-35.384 17.325-1.806.19-3.63.3-5.481.34l-3.381-.26z"/>
+                    <path fill="#41D1FF" d="M80.117 106.28c-10.264-12.65-14.489-28.093-11.817-44.316 2.672-16.224 11.558-30.382 24.878-39.616 13.32-9.234 29.94-12.994 45.876-10.45 14.332 2.288 26.905 9.67 36.348 20.947 8.614 10.282 13.798 23.422 14.72 37.433.922 14.01-1.82 27.867-7.742 40.257-5.922 12.39-15.296 22.422-27.03 28.79-11.734 6.368-25.472 9.19-38.927 8.003-13.454-1.187-25.936-6.55-35.918-15.227l-.378-.426z"/>
+                </svg>
+            </span>
+        </div>
+        <h1 class="display-4 mb-3">Welcome to <span class="gradient-text">DevUtils</span></h1>
+        <p class="lead text-muted">⚡ Lightning fast developer utilities powered by Vue.js</p>
+    </div>
+</div>
+
+<div class="tools-grid mb-5">
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <a asp-controller="Home" asp-action="JsonFormatter" class="tool-card-link">
+                <div class="tool-card">
+                    <div class="tool-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <span>{}</span>
+                    </div>
+                    <div class="tool-content">
+                        <h3>JSON Formatter</h3>
+                        <p>Format, validate, minify & sort JSON</p>
+                    </div>
+                    <div class="tool-arrow">→</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="tool-card coming-soon">
+                <div class="tool-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <span>🔗</span>
+                </div>
+                <div class="tool-content">
+                    <h3>URL Encoder</h3>
+                    <p>Encode & decode URLs easily</p>
+                </div>
+                <span class="badge bg-secondary">Coming Soon</span>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="tool-card coming-soon">
+                <div class="tool-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <span>🔐</span>
+                </div>
+                <div class="tool-content">
+                    <h3>Base64 Encoder</h3>
+                    <p>Encode & decode Base64 strings</p>
+                </div>
+                <span class="badge bg-secondary">Coming Soon</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h4 class="card-title text-center mb-4">🧪 Test API Connection</h4>
+        <div class="text-center">
+            <button onclick="callApi()" class="btn btn-primary btn-lg">
+                Call API
+            </button>
+        </div>
+        <div id="api-result" class="mt-4" style="display: none;"></div>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        padding: 2rem 0;
+    }
+
+    .hero-icon {
+        display: inline-block;
+    }
+
+    .vite-icon {
+        display: inline-flex;
+        width: 80px;
+        height: 80px;
+    }
+
+    .vite-icon svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 10px 20px rgba(65, 209, 255, 0.3));
+    }
+
+    .gradient-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .tools-grid {
+        margin-top: 2rem;
+    }
+
+    .tool-card-link {
+        text-decoration: none;
+        display: block;
+    }
+
+    .tool-card {
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .tool-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .tool-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .tool-card.coming-soon {
+        opacity: 0.7;
+    }
+
+    .tool-card.coming-soon:hover {
+        transform: none;
+    }
+
+    .tool-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .tool-content {
+        flex: 1;
+    }
+
+    .tool-content h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.25rem;
+    }
+
+    .tool-content p {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin: 0;
+    }
+
+    .tool-arrow {
+        font-size: 1.5rem;
+        color: #667eea;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+    }
+
+    .tool-card:hover .tool-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .badge {
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+</style>
+
+<script>
+    async function callApi() {
+        const resultDiv = document.getElementById('api-result');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = '<div class="text-center">⏳ Loading...</div>';
+        
+        try {
+            const response = await fetch('/api/toolresults');
+            const data = await response.json();
+            resultDiv.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        } catch (error) {
+            resultDiv.innerHTML = '<div class="alert alert-danger">❌ Error: ' + error.message + '</div>';
+        }
+    }
+</script>
